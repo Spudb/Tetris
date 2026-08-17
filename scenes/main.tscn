@@ -32,6 +32,4 @@ tile_set = SubResource("TileSet_sgp6g")
 [node name="Active" type="TileMapLayer" parent="."]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(554, 329)
-offset = Vector2(21, 21)
-zoom = Vector2(1, 0.9)
+position = Vector2(390, 352)
