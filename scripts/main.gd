@@ -66,7 +66,6 @@ var fast_fall_multiplier: float = 10.0
 var is_game_running: bool
 
 const CLEAR_REWARD: int = 150
-const movement_directions: Array[Vector2i] = [Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 const COLUMNS: int = 10
 const ROWS: int = 20
 const START_POSITION: Vector2i = Vector2i(5, 1)
@@ -130,9 +129,10 @@ func choose_tetromino() -> Array:
 
 func initialize_tetromino() -> void:
 	current_position = START_POSITION
+	rotation_index = 0
 	active_tetromino = current_tetromino_type[rotation_index]
 	render_tetromino(active_tetromino, current_position, piece_atlas)
-	render_tetromino(next_tetromino_type[0], Vector2i(15, 6), piece_atlas)
+	render_tetromino(next_tetromino_type[0], Vector2i(15, 6), next_piece_atlas)
 
 
 func render_tetromino(tetromino: Array, position: Vector2i, atlas: Vector2i) -> void:
@@ -146,7 +146,7 @@ func clear_tetromino() -> void:
 func rotate_tetromino() -> void:
 	if is_valid_rotation():
 		clear_tetromino()
-		rotation_index = (rotation_index - 1) % 4
+		rotation_index = (rotation_index + 1) % 4
 		active_tetromino = current_tetromino_type[rotation_index]
 		render_tetromino(active_tetromino, current_position, piece_atlas)
 
@@ -173,7 +173,7 @@ func land_tetromino() -> void:
 		board_layer.set_cell(current_position + i, tile_id, piece_atlas)
 
 func clear_next_tetromino_preview() -> void:
-	for i in range(13, 18):
+	for i in range(13, 19):
 		for j in range(6, 10):
 			active_layer.erase_cell(Vector2i(i, j))
 
@@ -200,6 +200,7 @@ func shift_rows(row) -> void:
 	var atlas: Vector2i
 	for i in range(row, 1, -1):
 		for j in range(COLUMNS):
+			board_layer.erase_cell(Vector2i(j + 1, 1))
 			atlas = board_layer.get_cell_atlas_coords(Vector2i(j + 1, i - 1))
 			if atlas == Vector2i(-1, -1):
 				board_layer.erase_cell(Vector2i(j + 1, i))
