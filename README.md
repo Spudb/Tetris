@@ -7,3 +7,6 @@ Move right or left with A and D, Change the rotation of piece with W, and speed 
   
 # Link of the game
 You can play the game on itch.io here in this link: https://spudb.itch.io/tetris
+### This game was built using godot and has MIT license
+# Notes
+This project is a prototype and is planned to be a part of the "Broken Arcade" game in the future.
