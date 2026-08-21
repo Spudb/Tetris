@@ -1,5 +1,5 @@
 # Tetris
-A remake of old tetris game.
+A remake of old tetris game. Connect the blocks with each other to clear lines and get high scores in the game.
 ## How to play
 Move right or left with A and D, Change the rotation of piece with W, and speed up the falling speed with S (You can use arrow keys as an alternative if you want). You have to clear lines and get score as much as you can.
 ## Screenshot
